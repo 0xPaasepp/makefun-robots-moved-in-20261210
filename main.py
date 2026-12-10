@@ -21,12 +21,10 @@ OUTPUT_PATH = os.path.join(
 
 def main() -> None:
     text = LINE.strip()
-    # Gate check, same as the scorer's: 1-200 characters, not only whitespace.
-    # (This competition's gate allows 1-240; staying within 200 satisfies both.)
+    # Gate check, same as the scorer's: 1-200 characters. The strip above
+    # already rejects a whitespace-only line (it would fail the length check).
     if not 1 <= len(text) <= 200:
         raise ValueError("line must be 1 to 200 characters, got %d" % len(text))
-    if not text:
-        raise ValueError("line must not be only whitespace")
     if "\n" in text or "\r" in text:
         raise ValueError("line must be a single line, no line breaks allowed")
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
